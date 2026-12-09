@@ -506,6 +506,14 @@ class TestNormalizeSshPublicKey:
                 ),
                 id="missing-end-line",
             ),
+            # Must be checked as RFC 4716 before looking for a certificate.
+            pytest.param(
+                _RFC4716_RSA_KEY.replace(
+                    "2048-bit RSA, converted by user@host from OpenSSH",
+                    "-----BEGIN CERTIFICATE-----",
+                ),
+                id="certificate-marker-in-comment",
+            ),
         ],
     )
     def test_rfc4716_key_is_converted(self, key):
